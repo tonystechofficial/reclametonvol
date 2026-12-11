@@ -2,7 +2,7 @@
 
 **Vol retardé, annulé ou surbooké ? Calcule l'indemnité que la compagnie te doit (250, 400 ou 600 € par passager) et génère ta lettre de réclamation. Gratuit, sans inscription, 0 % de commission.**
 
-👉 **https://reclametonvol.pages.dev**
+👉 **https://reclametonvol.pages.dev** · [LinkedIn](https://www.linkedin.com/company/reclametonvol/) · [Facebook](https://www.facebook.com/profile.php?id=61597654792179)
 
 Les agences d'indemnisation gardent de 25 à 35 % de l'indemnité, parfois plus. Or la plupart des compagnies paient à la première réclamation bien rédigée. Cet outil donne à chacun ce qu'il faut pour réclamer seul : le montant exact, une lettre qui cite les bons articles et la bonne jurisprudence, puis les étapes et les dates si la compagnie ne répond pas.
 
@@ -57,7 +57,7 @@ curl -LO https://davidmegginson.github.io/ourairports-data/airports.csv
 bun run airports airports.csv
 ```
 
-Les visuels des réseaux sociaux sont dans [`marketing/`](marketing/) ; `bash scripts/render-images.sh` les regénère avec Edge ou Chrome sans interface.
+Les visuels des réseaux sociaux sont dans [`marketing/`](marketing/) ; `bash scripts/render-images.sh` les regénère avec Edge ou Chrome sans interface. Le kit de lancement (bios, légendes, scripts vidéo, plan) est dans [`marketing/KIT.md`](marketing/KIT.md).
 
 ## Déployer
 

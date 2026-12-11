@@ -24,7 +24,9 @@ for set in a b; do
 done
 shot og 1 og 1200 630 public/og.png
 shot avatar 1 avatar 1080 1080 "$OUT/avatar.png"
+shot round 1 avatar 1080 1080 "$OUT/avatar-rond.png"
 shot banner 1 banner 1584 396 "$OUT/banniere-linkedin.png"
+shot cover 1 cover 1640 624 "$OUT/couverture-facebook.png"
 shot avatar 1 avatar 180 180 public/apple-touch-icon.png
 
 if command -v ffmpeg >/dev/null; then
@@ -37,3 +39,14 @@ if command -v ffmpeg >/dev/null; then
 fi
 rm -rf "$PROFILE"
 ls -la "$OUT" public/og.png public/apple-touch-icon.png
+
+# PDF carousels for LinkedIn document posts (one slide per page).
+for set in a b; do
+  html="$OUT/carrousel-$set.html"
+  { echo '<!doctype html><meta charset="utf-8"><style>@page{size:1080px 1350px;margin:0}body{margin:0}img{display:block;width:1080px;height:1350px;break-after:page}</style>'
+    for s in 1 2 3 4 5 6 7; do echo "<img src=\"carrousel-$set-$s.png\">"; done; } > "$html"
+  PROFILE="$(mktemp -d)"
+  "$BROWSER" --headless=new --disable-gpu --user-data-dir="$PROFILE" --no-pdf-header-footer \
+    --print-to-pdf="$(pwd -W 2>/dev/null || pwd)/$OUT/carrousel-$set.pdf" "file:///$(pwd -W 2>/dev/null || pwd)/$html" >/dev/null 2>&1
+  rm -rf "$PROFILE" "$html"
+done

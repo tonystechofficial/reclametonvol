@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <title>Visuels Réclame ton vol</title>
 <!-- Render one visual per screenshot: slides.html?set=a&s=1&f=post (see scripts/render-images.sh).
-     f = post (1080x1350), story (1080x1920), og (1200x630), avatar (1080x1080), banner (1584x396) -->
+     f = post (1080x1350), story (1080x1920), og (1200x630), avatar (1080x1080), round (circle-safe profile photo), banner (1584x396), cover (1640x624, Facebook: text in the centre 1000 px and the top half, the profile photo covers the bottom centre) -->
 <style>
   :root { --ink:#0b1630; --brand:#1747d4; --sky:#0ea5e9; --mark:#ffe066; --money:#0f8a4b; --soft:#e7eeff; --bg:#f4f7fc; }
   * { box-sizing: border-box; margin: 0; }
@@ -56,7 +56,7 @@
   .f-og p.big { font-size: 34px; }
   .f-og .logo { font-size: 30px; }
   .f-og .logo svg { width: 56px; height: 56px; }
-  .f-avatar .frame, .f-banner .frame { align-items: center; justify-content: center; padding: 0; }
+  .f-avatar .frame, .f-banner .frame, .f-cover .frame { align-items: center; justify-content: center; padding: 0; }
 </style>
 </head>
 <body>
@@ -90,6 +90,8 @@ const SETS = {
   ],
   og: [() => ['dark', `${brand(true)}<div class="spacer"></div><h1>Vol retardé ou annulé&nbsp;?<br><span class="hl">Jusqu'à 600&nbsp;€</span></h1><div class="gap"></div><p class="big">Calcule ton indemnité et génère ta lettre. Gratuit, 0 % de commission.</p><div class="spacer"></div><div class="foot"><span>reclametonvol.pages.dev</span><span>Règlement CE 261/2004</span></div>`]],
   avatar: [() => ['light', `<svg viewBox="0 0 64 64" style="width:100%;height:100%">${LOGO.slice(LOGO.indexOf('>') + 1, -6)}</svg>`]],
+  cover: [() => ['dark', `<div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;width:1000px;margin:0 auto auto;padding-top:60px"><div style="font-size:84px;font-weight:900;letter-spacing:-0.03em;line-height:1.08">Vol retardé ou annulé&nbsp;?<br><span class="hl">Jusqu'à 600&nbsp;€</span></div><div style="font-size:36px;font-weight:600"><b>reclametonvol.pages.dev</b> · gratuit · 0 % de commission</div></div>`]],
+  round: [() => ['light', `<div style="width:100%;height:100%;background:#1747d4;display:grid;place-items:center"><svg viewBox="12 13 48 48" style="width:64%;height:64%">${LOGO.slice(LOGO.indexOf('>') + 1, -6).replace(/<rect[^>]*\/>/, '')}</svg></div>`]],
   banner: [() => ['dark', `<div style="display:flex;align-items:center;gap:40px;padding:0 90px;width:100%"><svg viewBox="0 0 64 64" style="width:170px;height:170px;flex:none">${LOGO_DARK.slice(LOGO_DARK.indexOf('>') + 1, -6)}</svg><div><div style="font-size:72px;font-weight:900;letter-spacing:-0.03em">Réclame ton vol</div><div style="font-size:36px;font-weight:600;opacity:.9">Vol retardé ou annulé ? Jusqu'à 600 €, sans commission · reclametonvol.pages.dev</div></div></div>`]],
 };
 
