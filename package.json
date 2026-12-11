@@ -1,0 +1,23 @@
+{
+  "name": "reclametonvol",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Outil gratuit et open source pour réclamer soi-même l'indemnité de retard, d'annulation ou de surbooking (règlement CE 261/2004), sans commission.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "airports": "bun scripts/build-airports.ts",
+    "deploy": "bun run test && bun run build && wrangler pages deploy dist --project-name reclametonvol --branch main --commit-dirty=true"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.173.1"
+  }
+}
