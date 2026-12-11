@@ -20,10 +20,10 @@ Une entrée par décision, jamais réécrite. Un revirement est une nouvelle ent
 
 ## 2026-12-11 — Cloudflare Pages classique plutôt que Vercel ou Workers
 
-- **Contexte :** Vercel Hobby interdit l'usage commercial, et le site reçoit des pourboires. `wrangler pages project create` (wrangler 4.17x) propose désormais de convertir le projet en Worker avec assets statiques, et l'a fait automatiquement (fichiers modifiés, Worker déployé sur `*.workers.dev`).
+- **Contexte :** Vercel Hobby est réservé à l'usage personnel non commercial ; des dons seuls ne rendent pas un site commercial, mais le projet est publié par l'entreprise individuelle de Tony, et l'offre gratuite de Cloudflare n'a pas cette restriction. `wrangler pages project create` (wrangler 4.17x) propose désormais de convertir le projet en Worker avec assets statiques, et l'a fait automatiquement (fichiers modifiés, Worker déployé sur `*.workers.dev`).
 - **Décision :** projet Cloudflare Pages classique créé avec `--force`, déployé par `wrangler pages deploy dist` ; le Worker créé par erreur a été supprimé et les fichiers remis en état.
-- **Pourquoi :** adresse courte `reclametonvol.pages.dev` (un Worker donne `reclametonvol.<compte>.workers.dev`), offre gratuite qui autorise l'usage commercial, en-têtes `_headers` pris en charge.
-- **Rejeté :** Vercel Hobby (non commercial) ; Workers avec assets (adresse plus longue, Cloudflare le recommande pour les nouveaux projets mais rien ici n'en a besoin).
+- **Pourquoi :** adresse courte `reclametonvol.pages.dev` (un Worker donne `reclametonvol.<compte>.workers.dev`), offre gratuite sans clause « non commercial », en-têtes `_headers` pris en charge.
+- **Rejeté :** Vercel Hobby (usage personnel non commercial seulement, ambigu pour un projet d'entreprise) ; Workers avec assets (adresse plus longue, Cloudflare le recommande pour les nouveaux projets mais rien ici n'en a besoin).
 - **Pour revenir en arrière :** `bunx wrangler deploy` avec un `wrangler.jsonc` qui sert `dist/` comme assets ; changer `SITE_URL`, le sitemap et les liens des réseaux.
 
 ## 2026-12-11 — Règles juridiques retenues
