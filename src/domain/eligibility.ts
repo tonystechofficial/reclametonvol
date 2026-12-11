@@ -82,7 +82,7 @@ export type ReasonCode =
   | "cause_extraordinary"
   | "reduced_reroute"
   | "reduced_long_haul_delay";
-export type WarningCode = "maybe_time_barred" | "near_threshold" | "third_country_benefits";
+export type WarningCode = "maybe_time_barred" | "over_one_year" | "near_threshold" | "third_country_benefits" | "new_regulation";
 export interface ClaimResult {
   regime: Regime | null;
   alsoCoveredBy?: Regime;
@@ -140,6 +140,8 @@ const REDUCTION_LIMIT_MIN: Record<Band, number> = { A: 120, B: 180, C: 240 };
 const NOT_EXTRAORDINARY = new Set<Cause>(["technical", "airline_strike", "crew", "operational"]);
 const EXTRAORDINARY = new Set<Cause>(["weather", "atc", "external_strike", "security", "bird_strike", "passenger"]);
 
+const NEW_REGULATION_FROM = "2027-10-23";
+
 function bandFor(km: number, intra: boolean): Band {
   if (km <= 1500) return "A";
   if (intra || km <= 3500) return "B";
@@ -171,6 +173,11 @@ export function assess(input: ClaimInput): ClaimResult {
   }
   if (Math.abs(km - 1500) <= 25 || Math.abs(km - 3500) <= 25) warnings.push("near_threshold");
   if (input.flightDate < yearsBefore(input.today, 5)) warnings.push("maybe_time_barred");
+  // The Médiation Tourisme et Voyage only takes claims sent to the airline within
+  // 12 months of the flight, and mediation is mandatory before court since 7 Feb 2026.
+  if (input.flightDate < yearsBefore(input.today, 1)) warnings.push("over_one_year");
+  // Regulation (EU) 2026/2202 applies from 23 October 2027 (new 9-month claim deadline).
+  if (input.flightDate >= NEW_REGULATION_FROM) warnings.push("new_regulation");
 
   const currency = regime === "UK261" ? "GBP" : "EUR";
   const fullAmount = regime ? AMOUNTS[regime][band] : 0;
@@ -178,7 +185,8 @@ export function assess(input: ClaimInput): ClaimResult {
     const per = verdict === "not_eligible" ? 0 : reduced ? fullAmount / 2 : fullAmount;
     return {
       regime,
-      ...(regime === "EU261" && ukApplies ? { alsoCoveredBy: "UK261" as const } : {}),
+      // A flight leaving the UK on an EU airline falls under both texts.
+      ...(regime === "EU261" && dep === "UK" ? { alsoCoveredBy: "UK261" as const } : {}),
       distanceKm: Math.round(km),
       band,
       verdict,

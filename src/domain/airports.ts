@@ -13,64 +13,54 @@ export interface Airport {
   hay: string;
 }
 
-// French names of cities whose OurAirports name is in English or the local language.
-const CITY_ALIASES: Record<string, string> = {
-  london: "londres",
-  lisbon: "lisbonne",
-  barcelona: "barcelone",
-  seville: "seville",
-  sevilla: "seville",
-  venice: "venise",
-  brussels: "bruxelles",
-  geneva: "geneve",
-  basel: "bale",
-  munich: "munich",
-  frankfurt: "francfort",
-  copenhagen: "copenhague",
-  warsaw: "varsovie",
-  vienna: "vienne",
-  athens: "athenes",
-  cairo: "le caire",
-  algiers: "alger",
-  beijing: "pekin",
-  moscow: "moscou",
-  edinburgh: "edimbourg",
-  krakow: "cracovie",
-  rome: "rome",
-  naples: "naples",
-  florence: "florence",
-  milan: "milan",
-  turin: "turin",
-  "palma de mallorca": "palma de majorque",
-  tenerife: "tenerife",
-  "cape town": "le cap",
-  "new york": "new york",
-  montreal: "montreal",
-  "mexico city": "mexico",
-  "ho chi minh city": "saigon",
-  "saint petersburg": "saint petersbourg",
-  bucharest: "bucarest",
-  "the hague": "la haye",
-  thessaloniki: "salonique",
-  istanbul: "istanbul",
-  "tel aviv": "tel aviv",
-  dubai: "dubai",
-  marrakesh: "marrakech",
+// French names of cities whose OurAirports name is in English or the local
+// language, keyed by the normalized OurAirports city.
+const CITY_FR: Record<string, string> = {
+  london: "Londres",
+  lisbon: "Lisbonne",
+  barcelona: "Barcelone",
+  seville: "Séville",
+  sevilla: "Séville",
+  venice: "Venise",
+  brussels: "Bruxelles",
+  geneva: "Genève",
+  basel: "Bâle",
+  frankfurt: "Francfort",
+  "frankfurt am main": "Francfort",
+  copenhagen: "Copenhague",
+  warsaw: "Varsovie",
+  vienna: "Vienne",
+  athens: "Athènes",
+  cairo: "Le Caire",
+  algiers: "Alger",
+  beijing: "Pékin",
+  moscow: "Moscou",
+  edinburgh: "Édimbourg",
+  krakow: "Cracovie",
+  "palma de mallorca": "Palma de Majorque",
+  "cape town": "Le Cap",
+  "mexico city": "Mexico",
+  "ho chi minh city": "Hô Chi Minh-Ville",
+  "saint petersburg": "Saint-Pétersbourg",
+  bucharest: "Bucarest",
+  thessaloniki: "Salonique",
+  marrakesh: "Marrakech",
+  montreal: "Montréal",
 };
-// Names people type for airports whose city field is a suburb.
-const IATA_ALIASES: Record<string, string> = {
-  RUN: "saint denis reunion",
-  ZSE: "saint pierre reunion",
-  PTP: "pointe a pitre guadeloupe",
-  FDF: "fort de france martinique",
-  CAY: "cayenne guyane",
-  DZA: "mayotte dzaoudzi",
-  SFG: "saint martin grand case",
-  MRS: "marseille",
-  NCE: "nice",
-  LYS: "lyon",
-  BSL: "bale mulhouse",
-  MLH: "bale mulhouse",
+// Display name and search words for airports whose city field is a suburb.
+const IATA_FR: Record<string, { label?: string; words: string }> = {
+  RUN: { label: "Saint-Denis (La Réunion)", words: "saint denis reunion" },
+  ZSE: { label: "Saint-Pierre (La Réunion)", words: "saint pierre reunion" },
+  PTP: { label: "Pointe-à-Pitre", words: "pointe a pitre guadeloupe" },
+  FDF: { label: "Fort-de-France", words: "fort de france martinique" },
+  CAY: { label: "Cayenne", words: "cayenne guyane" },
+  DZA: { label: "Mayotte", words: "mayotte dzaoudzi" },
+  SFG: { label: "Saint-Martin", words: "saint martin grand case" },
+  MRS: { label: "Marseille", words: "marseille" },
+  NCE: { label: "Nice", words: "nice" },
+  LYS: { label: "Lyon", words: "lyon" },
+  BSL: { label: "Bâle-Mulhouse", words: "bale mulhouse" },
+  MLH: { label: "Bâle-Mulhouse", words: "bale mulhouse" },
 };
 
 export function normalize(s: string): string {
@@ -82,14 +72,22 @@ export function normalize(s: string): string {
     .trim();
 }
 
+/** City shown to people: French name, without the suburb details. */
+export function cityLabel(a: Pick<Airport, "iata" | "city" | "name">): string {
+  const special = IATA_FR[a.iata]?.label;
+  if (special) return special;
+  const city = a.city.split(/[,(]/)[0].trim();
+  return CITY_FR[normalize(city)] ?? (city || a.name);
+}
+
 export function prepareAirports(rows: AirportRow[], countryName: (cc: string) => string): Airport[] {
   return rows.map(([iata, name, city, country, lat, lon, size]) => {
     const c = normalize(city);
-    const alias = Object.entries(CITY_ALIASES)
+    const alias = Object.entries(CITY_FR)
       .filter(([en]) => c === en || c.startsWith(en + " "))
-      .map(([, fr]) => fr);
+      .map(([, fr]) => normalize(fr));
     const cn = countryName(country);
-    const hay = ` ${[iata.toLowerCase(), c, normalize(name), normalize(cn), ...alias, IATA_ALIASES[iata] ?? ""].join(" ")} `;
+    const hay = ` ${[iata.toLowerCase(), c, normalize(name), normalize(cn), ...alias, IATA_FR[iata]?.words ?? ""].join(" ")} `;
     return { iata, name, city, country, countryName: cn, lat, lon, size, hay };
   });
 }

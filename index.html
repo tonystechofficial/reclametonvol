@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Réclame ton vol : jusqu'à 600 € pour un vol retardé ou annulé, sans commission</title>
+    <meta name="description" content="Vol retardé de plus de 3 h, annulé ou surbooké ? Calcule en 1 minute l'indemnité que la compagnie te doit (250, 400 ou 600 €) et génère ta lettre de réclamation. Gratuit, sans inscription, 0 % de commission." />
+    <link rel="canonical" href="https://reclametonvol.pages.dev/" />
+    <meta name="theme-color" content="#1747d4" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="Réclame ton vol" />
+    <meta property="og:url" content="https://reclametonvol.pages.dev/" />
+    <meta property="og:title" content="Vol retardé ou annulé ? Jusqu'à 600 €, sans commission" />
+    <meta property="og:description" content="Calcule ton indemnité en 1 minute et génère ta lettre de réclamation. Gratuit, open source, 0 % de commission." />
+    <meta property="og:image" content="https://reclametonvol.pages.dev/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Réclame ton vol",
+        "url": "https://reclametonvol.pages.dev/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "fr",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+        "description": "Calculateur d'indemnité pour vol retardé, annulé ou surbooké (règlement CE 261/2004) et générateur de lettre de réclamation, sans commission."
+      }
+    </script>
+  </head>
+  <body>
+    <a class="sr-only" href="#calcul">Aller au calculateur</a>
+    <header class="top">
+      <div class="wrap">
+        <a class="logo" href="/" aria-label="Réclame ton vol, accueil">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1747d4"/><path d="M14 33.5 50 17l-9.5 31-9.2-8.6-5.6 6.3.6-9.6L44 22.6 22.9 35.4z" fill="#fff"/><circle cx="48" cy="47" r="10" fill="#ffe066"/><text x="48" y="51.5" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="900" text-anchor="middle" fill="#0b1630">€</text></svg>
+          Réclame ton vol
+        </a>
+        <nav aria-label="Navigation principale">
+          <a href="#comment" class="hide-sm">Comment ça marche</a>
+          <a href="#faq">FAQ</a>
+          <a href="https://github.com/tonystechofficial/reclametonvol" rel="noopener">Code source</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <p class="eyebrow">Règlement européen CE 261/2004</p>
+        <h1>Vol retardé, annulé ou surbooké ? <span class="hl">Jusqu'à 600&nbsp;€</span> par passager.</h1>
+        <p class="lead">
+          Vérifie en 1 minute ce que la compagnie te doit, puis réclame-le toi-même avec une lettre prête à envoyer.
+          Gratuit, sans inscription et <strong>0&nbsp;% de commission</strong>, là où les agences d'indemnisation en gardent jusqu'à 35&nbsp;%.
+        </p>
+        <a class="btn primary" href="#calcul">Calculer mon indemnité</a>
+        <ul class="trust">
+          <li>Rien n'est envoyé : tout reste dans ton navigateur</li>
+          <li>Code source ouvert</li>
+          <li>Lettre en français ou en anglais</li>
+        </ul>
+      </section>
+
+      <section id="calcul" class="card" aria-labelledby="calcul-title">
+        <h2 id="calcul-title">Calcule ton indemnité</h2>
+        <p class="sub">Quatre questions. Garde ta carte d'embarquement ou ta confirmation de réservation sous la main.</p>
+        <form id="claim-form" novalidate>
+          <fieldset>
+            <legend><span class="num">1</span> Ton vol</legend>
+            <div class="grid2 stack-sm">
+              <div class="field" data-combo="from">
+                <label for="from">Aéroport de départ</label>
+                <input id="from" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="from-list" autocomplete="off" placeholder="Ville ou code (ex. Paris, BOD)" required />
+                <ul id="from-list" class="combo-list" role="listbox" hidden></ul>
+                <span class="picked" aria-live="polite"></span>
+              </div>
+              <div class="field" data-combo="to">
+                <label for="to">Destination finale</label>
+                <input id="to" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="to-list" autocomplete="off" placeholder="Ville ou code (ex. Lisbonne, JFK)" aria-describedby="to-hint" required />
+                <ul id="to-list" class="combo-list" role="listbox" hidden></ul>
+                <span class="picked" aria-live="polite"></span>
+                <span class="hint" id="to-hint">Avec une escale sur la même réservation, indique la destination finale.</span>
+              </div>
+            </div>
+            <div class="grid2 stack-sm">
+              <div class="field">
+                <label for="date">Date du vol</label>
+                <input id="date" type="date" required />
+              </div>
+              <div class="field">
+                <label for="airline">Compagnie qui opérait le vol</label>
+                <select id="airline" required aria-describedby="airline-hint"></select>
+                <span class="hint" id="airline-hint">Celle indiquée « opéré par » sur ta carte d'embarquement.</span>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="num">2</span> Ce qui s'est passé</legend>
+            <div class="choices" role="radiogroup" aria-label="Type de perturbation">
+              <div class="choice"><input type="radio" name="disruption" id="d-delay" value="delay" checked /><label for="d-delay">Retard<small>Arrivé en retard à destination</small></label></div>
+              <div class="choice"><input type="radio" name="disruption" id="d-cancel" value="cancellation" /><label for="d-cancel">Annulation<small>Le vol n'a pas eu lieu</small></label></div>
+              <div class="choice"><input type="radio" name="disruption" id="d-denied" value="denied_boarding" /><label for="d-denied">Surbooking<small>Embarquement refusé</small></label></div>
+            </div>
+
+            <div id="block-delay" class="sub-block">
+              <span class="label" id="delay-label">Retard à l'arrivée à destination</span>
+              <div class="duration" role="group" aria-labelledby="delay-label">
+                <input id="delay-h" type="number" inputmode="numeric" min="0" max="72" value="" placeholder="0" aria-label="Heures" /> h
+                <input id="delay-m" type="number" inputmode="numeric" min="0" max="59" value="" placeholder="00" aria-label="Minutes" /> min
+              </div>
+              <span class="hint">Compare l'heure d'arrivée prévue à l'heure où les portes de l'avion se sont ouvertes.</span>
+            </div>
+
+            <div id="block-cancel" class="sub-block" hidden>
+              <div class="field">
+                <label for="notice">Prévenu combien de jours avant le départ ?</label>
+                <input id="notice" type="number" inputmode="numeric" min="0" max="365" placeholder="0 si prévenu le jour même" />
+              </div>
+            </div>
+
+            <div id="block-denied" class="sub-block" hidden>
+              <div class="field">
+                <span class="label">T'es-tu porté volontaire pour céder ta place ?</span>
+                <div class="yesno">
+                  <div class="choice"><input type="radio" name="volunteer" id="vol-no" value="no" checked /><label for="vol-no">Non</label></div>
+                  <div class="choice"><input type="radio" name="volunteer" id="vol-yes" value="yes" /><label for="vol-yes">Oui</label></div>
+                </div>
+              </div>
+              <div class="field">
+                <span class="label">Le refus venait-il de toi (papiers, arrivée tardive à la porte, comportement, santé) ?</span>
+                <div class="yesno">
+                  <div class="choice"><input type="radio" name="fault" id="fault-no" value="no" checked /><label for="fault-no">Non</label></div>
+                  <div class="choice"><input type="radio" name="fault" id="fault-yes" value="yes" /><label for="fault-yes">Oui</label></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="block-reroute" class="sub-block" hidden>
+              <div class="field">
+                <span class="label">As-tu pris un vol de remplacement proposé par la compagnie ?</span>
+                <div class="yesno">
+                  <div class="choice"><input type="radio" name="rerouted" id="rr-no" value="no" checked /><label for="rr-no">Non</label></div>
+                  <div class="choice"><input type="radio" name="rerouted" id="rr-yes" value="yes" /><label for="rr-yes">Oui</label></div>
+                </div>
+              </div>
+              <div id="block-reroute-details" hidden>
+                <span class="label" id="rr-delay-label">Retard du vol de remplacement par rapport à l'arrivée prévue au départ</span>
+                <div class="duration" role="group" aria-labelledby="rr-delay-label">
+                  <input id="rr-h" type="number" inputmode="numeric" min="0" max="96" placeholder="0" aria-label="Heures" /> h
+                  <input id="rr-m" type="number" inputmode="numeric" min="0" max="59" placeholder="00" aria-label="Minutes" /> min
+                </div>
+                <div class="field mt" id="block-early">
+                  <label for="rr-early">Le vol de remplacement est-il parti plus tôt que ton vol initial ? De combien de minutes ?</label>
+                  <input id="rr-early" type="number" inputmode="numeric" min="0" max="1440" placeholder="0 s'il est parti à l'heure ou plus tard" />
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="num">3</span> La raison donnée</legend>
+            <div class="field" id="block-cause">
+              <label for="cause">Qu'a dit la compagnie ?</label>
+              <select id="cause">
+                <option value="unknown">Rien, ou je ne sais pas</option>
+                <optgroup label="Ne dispense pas la compagnie de payer">
+                  <option value="technical">Problème technique sur l'avion</option>
+                  <option value="airline_strike">Grève du personnel de la compagnie (pilotes, hôtesses et stewards)</option>
+                  <option value="crew">Manque d'équipage, équipage malade</option>
+                  <option value="operational">Raisons opérationnelles, problème informatique de la compagnie</option>
+                </optgroup>
+                <optgroup label="À vérifier">
+                  <option value="knock_on">Retard de l'avion sur le vol précédent</option>
+                </optgroup>
+                <optgroup label="Peut dispenser la compagnie (circonstance extraordinaire)">
+                  <option value="weather">Mauvaise météo</option>
+                  <option value="atc">Contrôle aérien (restrictions, grève des contrôleurs)</option>
+                  <option value="external_strike">Grève extérieure à la compagnie (aéroport, sûreté)</option>
+                  <option value="security">Menace pour la sécurité ou la sûreté</option>
+                  <option value="bird_strike">Collision avec un oiseau</option>
+                  <option value="passenger">Passager malade ou perturbateur à bord</option>
+                </optgroup>
+              </select>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="num">4</span> Les passagers</legend>
+            <div class="field">
+              <label for="pax">Nombre de passagers sur la réservation</label>
+              <input id="pax" class="narrow" type="number" inputmode="numeric" min="1" max="9" value="1" />
+              <span class="hint">Chaque passager a droit à l'indemnité, enfants compris (sauf passager voyageant gratuitement).</span>
+            </div>
+          </fieldset>
+
+          <p id="form-error" class="error" role="alert" hidden></p>
+          <button class="btn primary" type="submit">Voir mon indemnité</button>
+        </form>
+      </section>
+
+      <section id="resultat" class="card result" aria-live="polite" hidden></section>
+
+      <section id="lettre" class="card" hidden aria-labelledby="lettre-title">
+        <h2 id="lettre-title">Ta lettre de réclamation</h2>
+        <p class="sub">Complète, puis copie la lettre dans le formulaire de la compagnie ou envoie-la en recommandé avec accusé de réception.</p>
+        <form id="letter-form" novalidate>
+          <div class="field">
+            <label for="names">Nom et prénom de chaque passager (un par ligne)</label>
+            <textarea id="names" rows="2" autocomplete="name" required></textarea>
+          </div>
+          <div class="grid2 stack-sm">
+            <div class="field">
+              <label for="pnr">Référence de réservation</label>
+              <input id="pnr" type="text" maxlength="12" placeholder="Ex. ABC123" autocapitalize="characters" required />
+            </div>
+            <div class="field">
+              <label for="flightno">Numéro de vol</label>
+              <input id="flightno" type="text" maxlength="10" placeholder="Ex. AF7621" autocapitalize="characters" required />
+            </div>
+          </div>
+          <div class="field" id="airline-name-field" hidden>
+            <label for="airline-name">Nom de la compagnie</label>
+            <input id="airline-name" type="text" maxlength="60" />
+          </div>
+          <div class="field">
+            <label for="address">Adresse postale</label>
+            <input id="address" type="text" autocomplete="street-address" />
+          </div>
+          <div class="grid2 stack-sm">
+            <div class="field">
+              <label for="email">E-mail</label>
+              <input id="email" type="email" autocomplete="email" />
+            </div>
+            <div class="field">
+              <label for="iban">IBAN (facultatif)</label>
+              <input id="iban" type="text" autocomplete="off" />
+            </div>
+          </div>
+          <div class="field">
+            <span class="label">Langue de la lettre</span>
+            <div class="yesno">
+              <div class="choice"><input type="radio" name="lang" id="lang-fr" value="fr" checked /><label for="lang-fr">Français</label></div>
+              <div class="choice"><input type="radio" name="lang" id="lang-en" value="en" /><label for="lang-en">English</label></div>
+            </div>
+            <span class="hint">L'anglais est accepté par toutes les compagnies.</span>
+          </div>
+          <p class="hint">Ces informations restent dans ton navigateur : elles ne sont envoyées nulle part.</p>
+          <p id="letter-error" class="error" role="alert" hidden></p>
+          <button class="btn primary" type="submit">Générer la lettre</button>
+        </form>
+        <div id="letter-result" hidden>
+          <label class="label mt" for="letter-text">Ta lettre</label>
+          <textarea id="letter-text" class="letter-out" spellcheck="false"></textarea>
+          <div class="btn-row">
+            <button class="btn primary small" type="button" id="copy-letter">Copier la lettre</button>
+            <a class="btn small" id="airline-link" target="_blank" rel="noopener" hidden>Ouvrir le formulaire de la compagnie</a>
+            <button class="btn small" type="button" id="download-letter">Télécharger (.txt)</button>
+            <button class="btn small" type="button" id="print-letter">Imprimer ou PDF</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="etapes" class="card" hidden aria-labelledby="etapes-title">
+        <h2 id="etapes-title">Et ensuite ?</h2>
+        <ol class="steps" id="steps-list"></ol>
+        <div id="notice-block" class="sub-block" hidden>
+          <div class="field">
+            <label for="claim-date">Date de ta première réclamation</label>
+            <input id="claim-date" type="date" />
+          </div>
+          <button class="btn small" type="button" id="make-notice">Générer la mise en demeure</button>
+        </div>
+      </section>
+
+      <section id="soutenir" class="card support" aria-labelledby="soutenir-title">
+        <h2 id="soutenir-title">0&nbsp;% de commission. Pour de vrai.</h2>
+        <p class="sub" id="support-text">Réclame ton vol est gratuit et open source. Si l'outil t'a aidé à récupérer ton argent, partage-le à quelqu'un dont le vol a été retardé.</p>
+        <div class="btn-row">
+          <a class="btn money" id="tip-btn" target="_blank" rel="noopener" hidden>Laisser un pourboire (prix libre)</a>
+          <button class="btn" type="button" id="share-btn">Partager l'outil</button>
+          <a class="btn" id="wa-btn" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </section>
+
+      <section id="comment" class="block" aria-labelledby="comment-title">
+        <h2 id="comment-title">Comment ça marche</h2>
+        <div class="how">
+          <div><b>1. Calcule</b><p>Le montant dépend de la distance du vol, pas du prix du billet : 250, 400 ou 600&nbsp;€ par passager.</p></div>
+          <div><b>2. Réclame</b><p>Envoie la lettre générée à la compagnie. Elle cite le règlement et la jurisprudence qui s'appliquent à ton cas.</p></div>
+          <div><b>3. Encaisse</b><p>Tu touches 100&nbsp;% de l'indemnité. Pas de réponse en 2 mois ? On te dit qui saisir, gratuitement.</p></div>
+        </div>
+        <table class="amounts">
+          <caption class="sr-only">Montants de l'indemnité par passager</caption>
+          <thead><tr><th scope="col">Distance du vol</th><th scope="col">Indemnité</th></tr></thead>
+          <tbody>
+            <tr><td>Jusqu'à 1 500 km (ex. Paris–Barcelone)</td><td>250&nbsp;€</td></tr>
+            <tr><td>Vol dans l'UE de plus de 1 500 km, ou de 1 500 à 3 500 km (ex. Paris–Lisbonne, Paris–La Réunion)</td><td>400&nbsp;€</td></tr>
+            <tr><td>Plus de 3 500 km hors UE (ex. Paris–New York)</td><td>600&nbsp;€</td></tr>
+          </tbody>
+        </table>
+        <p class="hint">Retard de 3 h ou plus à l'arrivée, annulation annoncée moins de 14 jours avant, ou refus d'embarquement. Pour les vols au départ du Royaume-Uni : 220, 350 ou 520&nbsp;£.</p>
+      </section>
+
+      <section id="faq" class="block" aria-labelledby="faq-title">
+        <h2 id="faq-title">Questions fréquentes</h2>
+        <details>
+          <summary>Quels vols sont couverts ?</summary>
+          <p>Tous les vols qui partent d'un aéroport de l'Union européenne, de Suisse, de Norvège ou d'Islande, quelle que soit la compagnie. Et les vols qui arrivent dans l'UE depuis l'étranger, s'ils sont opérés par une compagnie européenne. Les départements et régions d'outre-mer (Guadeloupe, Martinique, Guyane, La Réunion, Mayotte, Saint-Martin) font partie de l'UE.</p>
+        </details>
+        <details>
+          <summary>La compagnie parle de « circonstances extraordinaires ». C'est fini ?</summary>
+          <p>Non. C'est à la compagnie de prouver la circonstance extraordinaire et qu'elle a tout fait pour l'éviter. Un problème technique ou une grève de son propre personnel n'en est pas une selon la Cour de justice de l'UE. La météo ou une grève du contrôle aérien peuvent l'être : demande-lui la preuve.</p>
+        </details>
+        <details>
+          <summary>J'ai combien de temps pour réclamer ?</summary>
+          <p>En France, 5 ans après le vol (Cour de cassation, 10 octobre 2019). Mais le Médiateur Tourisme et Voyage, passage obligé avant le tribunal, n'accepte que les réclamations envoyées dans les 12 mois suivant le vol : réclame vite. Les délais varient dans les autres pays de l'UE.</p>
+        </details>
+        <details>
+          <summary>La compagnie me propose un bon d'achat. Je dois accepter ?</summary>
+          <p>Non. L'indemnité est due en argent (virement ou chèque). Un bon d'achat ne peut la remplacer qu'avec ton accord écrit.</p>
+        </details>
+        <details>
+          <summary>Et si la compagnie ne répond pas ou refuse ?</summary>
+          <p>Après 2 mois sans réponse satisfaisante, saisis gratuitement le Médiateur Tourisme et Voyage. Depuis le 7 février 2026, cette médiation est obligatoire avant d'aller au tribunal. Si ton vol partait de France, tu peux aussi le signaler à la DGAC. L'outil te donne les dates et les liens après le calcul.</p>
+        </details>
+        <details>
+          <summary>J'ai aussi payé un repas, un hôtel ou un taxi. C'est remboursé ?</summary>
+          <p>Oui, en plus de l'indemnité : la compagnie devait te prendre en charge (repas, hôtel, transport) pendant l'attente. Garde tes factures et ajoute-les à ta réclamation.</p>
+        </details>
+        <details>
+          <summary>La réforme européenne de 2026 change quelque chose ?</summary>
+          <p id="faq-reform">Le règlement (UE) 2026/2202 s'appliquera aux vols à partir du 23 octobre 2027. Il garde le seuil de 3 heures et les montants de 250, 400 et 600&nbsp;€, mais il faudra réclamer dans les 9 mois suivant le vol. D'ici là, les règles actuelles s'appliquent, et ce sont elles que le calculateur utilise.</p>
+        </details>
+        <details>
+          <summary>Pourquoi c'est gratuit ? Où vont mes données ?</summary>
+          <p>Réclame ton vol est un projet open source, sans publicité ni revente de données. Tout le calcul et la lettre sont faits dans ton navigateur : rien n'est envoyé à un serveur, aucun cookie n'est déposé. Si l'outil t'a fait gagner de l'argent, tu peux laisser un pourboire libre.</p>
+        </details>
+        <details>
+          <summary>Les agences d'indemnisation, ça sert à quoi alors ?</summary>
+          <p>Elles s'occupent de tout, y compris d'un éventuel procès, contre 25 à 35&nbsp;% de l'indemnité (parfois plus en cas de procédure). Si la compagnie paie à la première demande, ce qui est fréquent, tu n'en as pas besoin.</p>
+        </details>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p>Information juridique générale sur le règlement (CE) n° 261/2004, et non un conseil juridique personnalisé. Vérifie ta situation avant d'engager une procédure.</p>
+        <p>
+          <a href="/mentions-legales">Mentions légales</a> ·
+          <a href="/confidentialite">Confidentialité</a> ·
+          <a href="https://github.com/tonystechofficial/reclametonvol" rel="noopener">Code source (licence MIT)</a> ·
+          Données aéroports : <a href="https://ourairports.com/data/" rel="noopener">OurAirports</a> (domaine public)
+        </p>
+        <p>Un projet indépendant de <a href="https://github.com/tonystechofficial" rel="noopener">Tony's Tech</a>, sans lien avec une compagnie aérienne.</p>
+      </div>
+    </footer>
+    <div class="print-area" id="print-area" aria-hidden="true"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

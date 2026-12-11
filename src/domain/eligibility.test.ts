@@ -131,6 +131,11 @@ describe("assess: UK flights", () => {
     expect(r.alsoCoveredBy).toBe("UK261");
   });
 
+  it("does not announce UK261 for Paris to London: EU261 covers the departure", () => {
+    const r = assess(base({ from: CDG, to: LHR, carrier: "UK" }));
+    expect(r.alsoCoveredBy).toBeUndefined();
+  });
+
   it("halves UK261 long haul between 3 and 4 hours", () => {
     const r = assess(base({ from: LHR, to: JFK, carrier: "UK", arrivalDelayMinutes: 200 }));
     expect(r.regime).toBe("UK261");
@@ -251,6 +256,16 @@ describe("assess: dates and thresholds", () => {
   });
   it("does not warn for a recent flight", () => {
     expect(assess(base({})).warnings).not.toContain("maybe_time_barred");
+    expect(assess(base({})).warnings).not.toContain("over_one_year");
+  });
+  it("warns after 12 months: the mediator only takes claims sent within a year of the flight", () => {
+    expect(assess(base({ flightDate: "2025-12-10" })).warnings).toContain("over_one_year");
+    expect(assess(base({ flightDate: "2025-12-11" })).warnings).not.toContain("over_one_year");
+  });
+  it("warns that Regulation (EU) 2026/2202 governs flights from 23 October 2027", () => {
+    const r = assess(base({ flightDate: "2027-10-23", today: "2027-12-01" }));
+    expect(r.warnings).toContain("new_regulation");
+    expect(assess(base({ flightDate: "2027-10-22", today: "2027-12-01" })).warnings).not.toContain("new_regulation");
   });
   it("warns when the distance is within 25 km of a band limit", () => {
     const a: Place = { iata: "AAA", country: "FR", lat: 0, lon: 0 };

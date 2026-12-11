@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>Visuels Réclame ton vol</title>
+<!-- Render one visual per screenshot: slides.html?set=a&s=1&f=post (see scripts/render-images.sh).
+     f = post (1080x1350), story (1080x1920), og (1200x630), avatar (1080x1080), banner (1584x396) -->
+<style>
+  :root { --ink:#0b1630; --brand:#1747d4; --sky:#0ea5e9; --mark:#ffe066; --money:#0f8a4b; --soft:#e7eeff; --bg:#f4f7fc; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; }
+  body { font-family: "Segoe UI", system-ui, Arial, sans-serif; color: var(--ink); background: var(--bg); }
+  .frame { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 90px 84px; }
+  .dark { background: radial-gradient(120% 90% at 10% 0%, #2b5cff 0%, #1747d4 38%, #0b1a5c 100%); color: #fff; }
+  .light { background: var(--bg); }
+  .logo { display: flex; align-items: center; gap: 18px; font-weight: 800; font-size: 34px; letter-spacing: -0.02em; }
+  .logo svg { width: 64px; height: 64px; }
+  .k { font-weight: 700; font-size: 30px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8; margin-top: auto; }
+  h1 { font-size: 112px; line-height: 1.02; letter-spacing: -0.045em; font-weight: 900; }
+  h2 { font-size: 84px; line-height: 1.04; letter-spacing: -0.04em; font-weight: 900; }
+  p.big { font-size: 46px; line-height: 1.3; font-weight: 600; }
+  p.mid { font-size: 38px; line-height: 1.35; }
+  .hl { background: linear-gradient(transparent 55%, var(--mark) 55%); padding: 0 6px; color: var(--ink); }
+  .dark .hl { background: var(--mark); color: var(--ink); border-radius: 10px; padding: 0 14px; display: inline-block; line-height: 1.12; margin-top: 10px; }
+  p .hl { margin-top: 0; line-height: 1.2; }
+  .spacer { flex: 1; }
+  .gap { height: 44px; }
+  .foot { display: flex; justify-content: space-between; align-items: center; font-size: 30px; font-weight: 700; opacity: 0.9; }
+  .pill { display: inline-block; background: var(--soft); color: var(--brand); font-weight: 800; font-size: 32px; padding: 10px 26px; border-radius: 999px; }
+  .dark .pill { background: rgb(255 255 255 / 16%); color: #fff; }
+  .rows { display: flex; flex-direction: column; gap: 26px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 30px; background: #fff; border-radius: 34px; padding: 34px 40px; box-shadow: 0 10px 40px rgb(11 22 48 / 10%); }
+  .row .l { font-size: 36px; font-weight: 650; line-height: 1.25; }
+  .row .l small { display: block; font-size: 28px; font-weight: 500; color: #4a5875; }
+  .row .r { font-size: 78px; font-weight: 900; letter-spacing: -0.04em; color: var(--money); white-space: nowrap; }
+  .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .vs div { border-radius: 34px; padding: 40px 34px; background: #fff; box-shadow: 0 10px 40px rgb(11 22 48 / 10%); }
+  .vs .good { background: #e3f7ec; }
+  .vs b { display: block; font-size: 100px; letter-spacing: -0.05em; line-height: 1; margin: 14px 0; }
+  .vs .good b { color: var(--money); }
+  .vs .bad b { color: #b42318; }
+  .vs span { font-size: 32px; color: #4a5875; font-weight: 600; }
+  .quote { font-size: 70px; font-weight: 900; letter-spacing: -0.035em; line-height: 1.08; }
+  .arrow { font-size: 42px; line-height: 1.35; font-weight: 600; margin-top: 46px; padding: 40px; border-radius: 34px; background: #fff; color: var(--ink); box-shadow: 0 10px 40px rgb(11 22 48 / 10%); }
+  .arrow b { color: var(--money); }
+  ol.steps { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 30px; counter-reset: s; }
+  ol.steps li { counter-increment: s; display: flex; gap: 30px; align-items: flex-start; font-size: 42px; line-height: 1.3; font-weight: 600; }
+  ol.steps li::before { content: counter(s); flex: none; width: 78px; height: 78px; border-radius: 50%; display: grid; place-items: center; background: var(--brand); color: #fff; font-weight: 900; }
+  .url { font-size: 54px; font-weight: 900; letter-spacing: -0.02em; background: #fff; color: var(--brand); border-radius: 26px; padding: 26px 34px; display: inline-block; }
+  .num { position: absolute; top: 90px; right: 84px; font-size: 30px; font-weight: 800; opacity: 0.6; }
+  /* formats */
+  .f-story .frame { padding: 150px 84px 170px; }
+  .f-story h1 { font-size: 122px; }
+  .f-og .frame { padding: 64px 72px; }
+  .f-og h1 { font-size: 78px; }
+  .f-og p.big { font-size: 34px; }
+  .f-og .logo { font-size: 30px; }
+  .f-og .logo svg { width: 56px; height: 56px; }
+  .f-avatar .frame, .f-banner .frame { align-items: center; justify-content: center; padding: 0; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const LOGO = '<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#1747d4"/><path d="M14 33.5 50 17l-9.5 31-9.2-8.6-5.6 6.3.6-9.6L44 22.6 22.9 35.4z" fill="#fff"/><circle cx="48" cy="47" r="10" fill="#ffe066"/><text x="48" y="51.5" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="900" text-anchor="middle" fill="#0b1630">€</text></svg>';
+const LOGO_DARK = LOGO.replace('fill="#1747d4"', 'fill="#ffffff22"');
+const brand = (dark) => `<div class="logo">${dark ? LOGO_DARK : LOGO}<span>Réclame ton vol</span></div>`;
+const foot = (dark) => `<div class="foot"><span>reclametonvol.pages.dev</span><span>Gratuit · 0 % de commission</span></div>`;
+
+const SETS = {
+  // Carousel A: what you are owed
+  a: [
+    () => ['dark', `${brand(true)}<div class="spacer"></div><h1>Ton vol a eu 3 h de retard&nbsp;?</h1><div class="gap"></div><p class="big">La compagnie te doit peut-être <span class="hl">600&nbsp;€</span>.<br>Et tu n'as pas besoin de donner 35&nbsp;% à une agence.</p><div class="spacer"></div>${foot(true)}`],
+    () => ['light', `<span class="pill">Règlement européen 261/2004</span><div class="gap"></div><h2>Trois cas où la compagnie doit payer</h2><div class="gap"></div><ol class="steps"><li>Tu arrives avec 3 h de retard ou plus</li><li>Ton vol est annulé moins de 14 jours avant</li><li>On te refuse l'embarquement (surbooking)</li></ol><div class="spacer"></div>${foot()}`],
+    () => ['light', `<h2>Combien ? Ça dépend de la distance, pas du prix du billet</h2><div class="gap"></div><div class="rows"><div class="row"><span class="l">Jusqu'à 1 500 km<small>ex. Paris–Barcelone</small></span><span class="r">250 €</span></div><div class="row"><span class="l">1 500 à 3 500 km, ou dans l'UE<small>ex. Paris–Lisbonne, Paris–La Réunion</small></span><span class="r">400 €</span></div><div class="row"><span class="l">Plus de 3 500 km<small>ex. Paris–New York</small></span><span class="r">600 €</span></div></div><div class="gap"></div><p class="mid"><b>Par passager</b>, enfants compris.</p><div class="spacer"></div>${foot()}`],
+    () => ['light', `<span class="pill">L'excuse n°1</span><div class="gap"></div><p class="quote">« C'était un problème technique. »</p><div class="arrow">Ce n'est <b>pas</b> une circonstance extraordinaire : la Cour de justice de l'UE l'a jugé (arrêt C-549/07). Une grève du personnel de la compagnie non plus (C-28/20).</div><div class="spacer"></div>${foot()}`],
+    () => ['light', `<h2>Les agences gardent jusqu'à 35&nbsp;%</h2><div class="gap"></div><div class="vs"><div class="bad"><span>Via une agence</span><b>390 €</b><span>210 € de frais sur 600 €</span></div><div class="good"><span>Toi-même</span><b>600 €</b><span>0 € de frais</span></div></div><div class="gap"></div><p class="mid">La plupart des compagnies paient à la première réclamation bien rédigée.</p><div class="spacer"></div>${foot()}`],
+    () => ['light', `<h2>Comment faire, en 3 minutes</h2><div class="gap"></div><ol class="steps"><li>Calcule ton indemnité sur le site</li><li>Génère ta lettre : le règlement et la jurisprudence sont déjà dedans</li><li>Colle-la dans le formulaire de la compagnie</li><li>Pas de réponse en 2 mois ? Le médiateur est gratuit</li></ol><div class="spacer"></div>${foot()}`],
+    () => ['dark', `${brand(true)}<div class="spacer"></div><h2>Calcule ce qu'on te doit</h2><div class="gap"></div><span class="url">reclametonvol.pages.dev</span><div class="gap"></div><p class="big">Gratuit, sans inscription, open source.<br>Rien ne quitte ton navigateur.</p><div class="spacer"></div><p class="mid">Enregistre ce post pour ton prochain vol ✈️</p>`],
+  ],
+  // Carousel B: the airline's excuses
+  b: [
+    () => ['dark', `${brand(true)}<div class="spacer"></div><h1>5 phrases des compagnies pour ne pas te payer</h1><div class="gap"></div><p class="big">Et ce que dit vraiment le droit européen.</p><div class="spacer"></div>${foot(true)}`],
+    () => ['light', `<span class="pill">1/5</span><div class="gap"></div><p class="quote">« C'était un problème technique. »</p><div class="arrow">Faux motif. Une panne fait partie de l'activité normale d'une compagnie : elle doit payer <b>(CJUE, C-549/07)</b>.</div><div class="spacer"></div>${foot()}`],
+    () => ['light', `<span class="pill">2/5</span><div class="gap"></div><p class="quote">« Voici un bon d'achat. »</p><div class="arrow">Tu peux exiger un <b>virement</b>. Un bon ne remplace l'indemnité qu'avec ton accord écrit (article 7, paragraphe 3).</div><div class="spacer"></div>${foot()}`],
+    () => ['light', `<span class="pill">3/5</span><div class="gap"></div><p class="quote">« On vous a trouvé un autre vol. »</p><div class="arrow">Annulé moins de 14 jours avant et arrivé bien plus tard que prévu ? L'indemnité reste <b>due</b>, parfois réduite de moitié.</div><div class="spacer"></div>${foot()}`],
+    () => ['light', `<span class="pill">4/5</span><div class="gap"></div><p class="quote">« Nous ne sommes pas une compagnie européenne. »</p><div class="arrow">Ton vol partait de l'UE ? Le règlement s'applique <b>quelle que soit la compagnie</b>.</div><div class="spacer"></div>${foot()}`],
+    () => ['light', `<span class="pill">5/5</span><div class="gap"></div><p class="quote">« C'est trop tard pour réclamer. »</p><div class="arrow">En France, tu as <b>5 ans</b> après le vol pour réclamer.</div><div class="spacer"></div>${foot()}`],
+    () => ['dark', `${brand(true)}<div class="spacer"></div><h2>Ta lettre de réclamation, prête en 3 minutes</h2><div class="gap"></div><span class="url">reclametonvol.pages.dev</span><div class="gap"></div><p class="big">0 % de commission. Partage-le à ceux qui voyagent pour les fêtes.</p><div class="spacer"></div>${foot(true)}`],
+  ],
+  og: [() => ['dark', `${brand(true)}<div class="spacer"></div><h1>Vol retardé ou annulé&nbsp;?<br><span class="hl">Jusqu'à 600&nbsp;€</span></h1><div class="gap"></div><p class="big">Calcule ton indemnité et génère ta lettre. Gratuit, 0 % de commission.</p><div class="spacer"></div><div class="foot"><span>reclametonvol.pages.dev</span><span>Règlement CE 261/2004</span></div>`]],
+  avatar: [() => ['light', `<svg viewBox="0 0 64 64" style="width:100%;height:100%">${LOGO.slice(LOGO.indexOf('>') + 1, -6)}</svg>`]],
+  banner: [() => ['dark', `<div style="display:flex;align-items:center;gap:40px;padding:0 90px;width:100%"><svg viewBox="0 0 64 64" style="width:170px;height:170px;flex:none">${LOGO_DARK.slice(LOGO_DARK.indexOf('>') + 1, -6)}</svg><div><div style="font-size:72px;font-weight:900;letter-spacing:-0.03em">Réclame ton vol</div><div style="font-size:36px;font-weight:600;opacity:.9">Vol retardé ou annulé ? Jusqu'à 600 €, sans commission · reclametonvol.pages.dev</div></div></div>`]],
+};
+
+const q = new URLSearchParams(location.search);
+const set = q.get('set') || 'a';
+const i = Number(q.get('s') || 1) - 1;
+const f = q.get('f') || 'post';
+document.body.className = `f-${f}`;
+const [theme, html] = SETS[set][i]();
+const total = SETS[set].length;
+document.getElementById('root').innerHTML = `<div class="frame ${theme}">${html}${total > 1 && i > 0 ? `<span class="num">${i + 1}/${total}</span>` : ''}</div>`;
+</script>
+</body>
+</html>

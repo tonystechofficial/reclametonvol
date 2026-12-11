@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { normalize, prepareAirports, searchAirports, type AirportRow } from "./airports";
+import { cityLabel, normalize, prepareAirports, searchAirports, type AirportRow } from "./airports";
 
 const rows: AirportRow[] = [
   ["CDG", "Charles de Gaulle International Airport", "Paris (Roissy-en-France, Val-d'Oise)", "FR", 49.009, 2.554, 0],
@@ -41,5 +41,18 @@ describe("searchAirports", () => {
   });
   it("returns nothing for an empty query", () => {
     expect(codes(" ")).toEqual([]);
+  });
+});
+
+describe("cityLabel", () => {
+  const byCode = (iata: string) => list.find((a) => a.iata === iata)!;
+  it("keeps the city and drops the suburb details", () => {
+    expect(cityLabel(byCode("CDG"))).toBe("Paris");
+  });
+  it("writes foreign cities in French", () => {
+    expect(cityLabel(byCode("LHR"))).toBe("Londres");
+  });
+  it("names overseas airports by the city people know", () => {
+    expect(cityLabel(byCode("RUN"))).toBe("Saint-Denis (La Réunion)");
   });
 });
