@@ -29,8 +29,8 @@ Ce qui le rend crédible, à répéter partout :
 |---|---|---|
 | LinkedIn (page) | Créée, logo, bannière, description, premier post avec le carrousel A | https://www.linkedin.com/company/reclametonvol/ |
 | Facebook (page) | Créée, photo, couverture, bio, bouton vers le site, premier post avec le carrousel A | https://www.facebook.com/profile.php?id=61597654792179 |
-| Instagram | **À créer par Tony** (mot de passe et code de vérification) | viser `@reclametonvol` |
-| TikTok | **À créer par Tony** (mot de passe et code de vérification) | viser `@reclametonvol` |
+| Instagram | Créé, bio et photo ; lien de bio à mettre dans l'appli | https://www.instagram.com/reclametonvol/ |
+| TikTok | Créé ; bio et photo à remettre depuis l'appli | https://www.tiktok.com/@reclametonvol |
 
 Pour Facebook, le nom d'utilisateur `reclametonvol` demande le mot de passe de Tony : Paramètres › Nom › Nom de profil.
 

@@ -1,18 +1,20 @@
 # État du projet
 
-Mis à jour le 2026-12-21.
+Mis à jour le 2026-12-22.
 
 ## À faire (prochaine action d'abord)
 
-1. **Instagram `@reclametonvol`** : formulaire rempli dans le navigateur intégré de Claude (e-mail `reclametonvol@gmail.com`, nom « Réclame ton vol », nom de profil `reclametonvol`, disponible le 2026-12-21). Tony saisit le mot de passe et sa date de naissance, clique « Envoyer » (acceptation des conditions) et tape le code reçu sur la boîte Gmail du projet. Ensuite Claude met bio, photo (`marketing/out/avatar-rond.png`) et premières publications du kit, chaque publication montrée à Tony avant envoi.
-2. **TikTok `@reclametonvol`** : formulaire d'inscription par e-mail ouvert dans un second onglet, e-mail saisi. Tony choisit sa date de naissance, le mot de passe, clique « Envoyer le code » et tape le code. Puis même suite qu'Instagram (nom d'utilisateur à régler sur `reclametonvol`).
-3. **Pourboire** : Tony fournit un lien revolut.me ou un lien de paiement Stripe (prix « les clients choisissent le montant », minimum 0,50 €). Ensuite Claude met le lien dans `TIP_URL` de [`src/config.ts`](../src/config.ts), lance `bun run test`, `bun run build`, `bun run deploy` et vérifie le bouton sur le site.
-4. **Facebook** : la page appartient au profil personnel de Tony. Tony se connecte à Facebook dans le navigateur intégré ; Claude ouvre le réglage du nom d'utilisateur de la page, saisit `reclametonvol` et s'arrête à la demande de mot de passe.
-5. Search Console : vérifier dans quelques jours que le sitemap passe de « Impossible de récupérer » à « Opération effectuée » (état fréquent juste après l'ajout d'une propriété ; le fichier répond 200 en `application/xml`). Sinon, le renvoyer.
-6. Suivre le plan des deux premières semaines du kit (vidéos, groupes, AlternativeTo, Show HN).
+1. **Premières publications** : carrousel A (`marketing/out/carrousel-a-1.png` … `-7.png`, légende « Carrousel A » du kit) sur Instagram, vidéo A (`marketing/out/video-a.mp4`, légende « Reels et TikTok ») sur TikTok. Attend le oui de Tony sur le texte et les visuels.
+2. **TikTok, profil** : `@reclametonvol` existe, mais la bio et la photo envoyées depuis le web n'ont pas été prises (réponse 200, rien d'affiché, compte créé le jour même). Les remettre depuis l'appli TikTok, ou réessayer dans quelques jours. Le nom affiché (« reclametonvol ») ne peut changer qu'à partir du 2026-12-29 : le passer à « Réclame ton vol ».
+3. **Instagram, lien de bio** : le site web du profil ne se modifie que dans l'appli mobile. Tony y ajoute `https://reclametonvol.pages.dev`.
+4. **Pourboire** : Tony fournit un lien revolut.me ou un lien de paiement Stripe (prix « les clients choisissent le montant », minimum 0,50 €). Ensuite Claude met le lien dans `TIP_URL` de [`src/config.ts`](../src/config.ts), lance `bun run test`, `bun run build`, `bun run deploy` et vérifie le bouton sur le site.
+5. **Facebook** : la page appartient au profil personnel de Tony. Tony se connecte à Facebook dans le navigateur intégré ; Claude ouvre le réglage du nom d'utilisateur de la page, saisit `reclametonvol` et s'arrête à la demande de mot de passe.
+6. Search Console : vérifier dans quelques jours que le sitemap passe de « Impossible de récupérer » à « Opération effectuée » (le fichier répond 200 en `application/xml`). Sinon, le renvoyer.
+7. Suivre le plan des deux premières semaines du kit (vidéos, groupes, AlternativeTo, Show HN).
 
 ## Fait récemment
 
+- 2026-12-22 : Instagram https://www.instagram.com/reclametonvol/ (bio du kit, photo `avatar-rond.png`) et TikTok https://www.tiktok.com/@reclametonvol créés par Tony avec `reclametonvol@gmail.com`.
 - 2026-12-21 : compte Google dédié au projet `reclametonvol@gmail.com` (créé par Tony, identifiants chez lui).
 - 2026-12-21 : Google Search Console, propriété « préfixe d'URL » `https://reclametonvol.pages.dev/` validée par balise meta dans `index.html` (le fichier HTML aurait été redirigé par Pages, qui retire `.html`), `sitemap.xml` envoyé.
 
