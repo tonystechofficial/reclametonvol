@@ -4,7 +4,7 @@ import { AIRLINES, OTHER_AIRLINES, type Airline } from "./data/airlines";
 import { LINKS } from "./data/links";
 import { cityLabel, prepareAirports, searchAirports, type Airport, type AirportRow } from "./domain/airports";
 import { assess, type Cause, type ClaimInput, type ClaimResult, type Disruption } from "./domain/eligibility";
-import { addMonths, claimLetter, formalNotice, longDate, money, type Letter, type LetterDetails } from "./domain/letter";
+import { addMonths, claimLetter, formalNotice, longDate, money, ofName, type Letter, type LetterDetails } from "./domain/letter";
 import { REASONS, WARNINGS } from "./ui/text";
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -325,7 +325,7 @@ function renderSteps() {
   const reply = addMonths(today, 2);
   const fromFrance = lastInput.from.country === "FR";
   const items = [
-    `<li><h3>Envoie ta réclamation aujourd'hui</h3><p>${lastAirline?.claimUrl ? `Colle la lettre dans le <a href="${esc(lastAirline.claimUrl)}" target="_blank" rel="noopener">formulaire de ${esc(lastAirline.name)}</a>, ou envoie-la` : "Envoie-la"} en recommandé avec accusé de réception au service clients. Joins ta carte d'embarquement, ta réservation et tes factures de frais. Garde une copie de tout.</p></li>`,
+    `<li><h3>Envoie ta réclamation aujourd'hui</h3><p>${lastAirline?.claimUrl ? `Colle la lettre dans le <a href="${esc(lastAirline.claimUrl)}" target="_blank" rel="noopener">formulaire ${esc(ofName(lastAirline.name))}</a>, ou envoie-la` : "Envoie-la"} en recommandé avec accusé de réception au service clients. Joins ta carte d'embarquement, ta réservation et tes factures de frais. Garde une copie de tout.</p></li>`,
     `<li><h3>Attends la réponse, 2 mois au plus</h3><p>Jusqu'au <span class="date-chip">${longDate(reply, "fr")}</span>. Si on te propose un bon d'achat, refuse et redemande un virement.</p></li>`,
     `<li><h3>Pas de réponse ou un refus ? Mets en demeure</h3><p>Un dernier courrier qui donne 15 jours à la compagnie pour payer.</p><p><button class="btn small" type="button" id="show-notice">Préparer la mise en demeure</button></p></li>`,
     `<li><h3>Saisis le médiateur, gratuitement</h3><p>Le <a href="${LINKS.mtv}" target="_blank" rel="noopener">Médiateur Tourisme et Voyage</a>, dans l'année qui suit ta réclamation, si la compagnie est adhérente. Depuis le 7 février 2026, la médiation est obligatoire avant d'aller au tribunal.${fromFrance ? ` Ton vol partait de France : signale-le aussi à la <a href="${LINKS.dgac}" target="_blank" rel="noopener">DGAC</a>, qui contrôle les compagnies mais n'indemnise pas.` : ""}</p></li>`,

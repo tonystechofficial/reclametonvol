@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { assess, type ClaimInput, type Place } from "./eligibility";
-import { addMonths, claimLetter, formalNotice, type LetterDetails } from "./letter";
+import { addMonths, claimLetter, formalNotice, ofName, type LetterDetails } from "./letter";
 
 const BOD: Place = { iata: "BOD", country: "FR", lat: 44.829, lon: -0.715 };
 const ORY: Place = { iata: "ORY", country: "FR", lat: 48.729, lon: 2.359 };
 const CDG: Place = { iata: "CDG", country: "FR", lat: 49.009, lon: 2.554 };
+const RUN: Place = { iata: "RUN", country: "RE", lat: -20.887, lon: 55.51 };
 const LHR: Place = { iata: "LHR", country: "GB", lat: 51.471, lon: -0.46 };
 
 const input = (over: Partial<ClaimInput> = {}): ClaimInput => ({
@@ -122,5 +123,28 @@ describe("addMonths", () => {
   });
   it("clamps to the end of a shorter month", () => {
     expect(addMonths("2026-12-31", 2)).toBe("2027-02-28");
+  });
+});
+
+describe("ofName", () => {
+  it("elides « de » before a vowel, as in « d'Air France »", () => {
+    expect(ofName("Air France")).toBe("d'Air France");
+    expect(ofName("easyJet")).toBe("d'easyJet");
+    expect(ofName("Iberia")).toBe("d'Iberia");
+    expect(ofName("Émirats")).toBe("d'Émirats");
+  });
+  it("keeps « de » before a consonant", () => {
+    expect(ofName("Ryanair")).toBe("de Ryanair");
+    expect(ofName("Volotea")).toBe("de Volotea");
+  });
+});
+
+describe("claimLetter wording", () => {
+  it("addresses « d'Air France » and writes the distance with a thousands space", () => {
+    const i = input({ from: CDG, to: RUN, arrivalDelayMinutes: 240 });
+    const text = flat(claimLetter(i, assess(i), details, "fr").body);
+    expect(text).toContain("service réclamations d'Air France");
+    expect(text).not.toContain("de Air France");
+    expect(text).toMatch(/distance du vol étant de 9 \d{3} km/);
   });
 });

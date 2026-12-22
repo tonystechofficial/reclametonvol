@@ -24,6 +24,16 @@ const MONTHS: Record<Lang, string[]> = {
   en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
 };
 
+/** « de » before a name, elided before a vowel: « d'Air France », « de Ryanair ». */
+export function ofName(name: string): string {
+  return /^[aeiouyàâäéèêëîïôöùûü]/i.test(name) ? `d'${name}` : `de ${name}`;
+}
+
+/** Whole number with French thousands separator (non-breaking space): 9 370. */
+function frNumber(n: number): string {
+  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, NBSP);
+}
+
 export function longDate(iso: string, lang: Lang): string {
   const [y, m, d] = iso.split("-").map(Number);
   const day = lang === "fr" && d === 1 ? "1er" : String(d);
@@ -78,7 +88,7 @@ function articles(input: ClaimInput): string {
 
 function header(d: LetterDetails, lang: Lang): string {
   const lines = [d.passengers.join(", "), d.address, d.email].filter(Boolean);
-  const to = lang === "fr" ? `À l'attention du service réclamations de ${d.airlineName}` : `To: ${d.airlineName}, customer claims department`;
+  const to = lang === "fr" ? `À l'attention du service réclamations ${ofName(d.airlineName)}` : `To: ${d.airlineName}, customer claims department`;
   const date = lang === "fr" ? `Le ${longDate(d.today, "fr")}` : longDate(d.today, "en");
   return [...lines, "", to, date].join("\n");
 }
@@ -115,7 +125,7 @@ function claimFr(input: ClaimInput, result: ClaimResult, d: LetterDetails): Lett
       : "";
   const reduced = result.reduced ? ` (montant réduit de 50${NBSP}% en application de l'article 7, paragraphe 2)` : "";
   p.push(
-    `En application des articles ${articles(input)} du ${reg}${law}, ${plural ? "nous avons" : "j'ai"} droit à une indemnisation forfaitaire de ${amount} par passager${reduced}, la distance du vol étant de ${result.distanceKm} km.`,
+    `En application des articles ${articles(input)} du ${reg}${law}, ${plural ? "nous avons" : "j'ai"} droit à une indemnisation forfaitaire de ${amount} par passager${reduced}, la distance du vol étant de ${frNumber(result.distanceKm)} km.`,
   );
 
   if (input.disruption !== "denied_boarding") {
