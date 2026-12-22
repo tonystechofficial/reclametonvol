@@ -55,3 +55,11 @@ Une entrée par décision, jamais réécrite. Un revirement est une nouvelle ent
 - **Décision :** pages de marque « Réclame ton vol » sur LinkedIn et Facebook ; rien publié sur les profils personnels de Tony, aucune invitation envoyée à ses contacts ; les textes pour son profil sont dans le kit. Instagram et TikTok demandent un mot de passe et un code de vérification à la création : c'est l'étape de Tony.
 - **Pourquoi :** une publication sous le nom de Tony ou une invitation à ses contacts engage sa personne, au-delà de la page du projet.
 - **Pour revenir en arrière :** Tony publie lui-même le texte prévu dans `marketing/KIT.md`.
+
+## 2026-12-22 — Publications planifiées, sans validation pour le contenu du kit
+
+- **Contexte :** Tony veut une publication régulière sur Instagram, TikTok et Facebook ; il a d'abord demandé une validation de chaque publication, puis a écrit « you can even post without asking ».
+- **Décision :** une tâche planifiée de l'app Claude (« Réclame ton vol — prochaine publication », lundi, mercredi et vendredi à 18 h) publie l'élément suivant de la file de `marketing/PUBLICATIONS.md` sans demander, quand le texte et le visuel viennent du kit (`marketing/KIT.md`, `marketing/out/`). Tout contenu nouveau (actualité, nouvelle légende, réponse à un commentaire, message) est montré à Tony avant envoi.
+- **Pourquoi :** le kit a déjà été relu ; un rythme régulier compte plus que la relecture d'un texte déjà validé. Un texte nouveau engage le projet et reste relu.
+- **Rejeté :** validation de chaque publication (le rythme dépend de la disponibilité de Tony) ; publication libre de tout contenu (texte non relu au nom du projet).
+- **Pour revenir en arrière :** remettre l'étape de validation dans la tâche planifiée, ou la mettre en pause depuis la barre latérale de l'app.
