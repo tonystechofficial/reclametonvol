@@ -8,12 +8,13 @@ Mis à jour le 2026-12-22.
 1b. **TikTok, vidéo A** : publiée le 2026-12-22 depuis TikTok Studio, « contenu en cours d'examen » et visibilité « Moi uniquement » pendant l'examen. Vérifier qu'elle passe en public ; sinon régler « Tout le monde » dans TikTok Studio.
 2. **TikTok, profil** : `@reclametonvol` existe, mais la bio et la photo envoyées depuis le web n'ont pas été prises (réponse 200, rien d'affiché, compte créé le jour même). Les remettre depuis l'appli TikTok, ou réessayer dans quelques jours. Le nom affiché (« reclametonvol ») ne peut changer qu'à partir du 2026-12-29 : le passer à « Réclame ton vol ».
 3. **Instagram, lien de bio** : le site web du profil ne se modifie que dans l'appli mobile. Tony y ajoute `https://reclametonvol.pages.dev`.
-4. **Pourboire** : Tony fournit un lien revolut.me ou un lien de paiement Stripe (prix « les clients choisissent le montant », minimum 0,50 €). Ensuite Claude met le lien dans `TIP_URL` de [`src/config.ts`](../src/config.ts), lance `bun run test`, `bun run build`, `bun run deploy` et vérifie le bouton sur le site.
 5. **Facebook** : la page appartient au profil personnel de Tony. Tony se connecte à Facebook dans le navigateur intégré ; Claude ouvre le réglage du nom d'utilisateur de la page, saisit `reclametonvol` et s'arrête à la demande de mot de passe.
 6. Search Console : vérifier dans quelques jours que le sitemap passe de « Impossible de récupérer » à « Opération effectuée » (le fichier répond 200 en `application/xml`). Sinon, le renvoyer.
 7. Suivre le plan des deux premières semaines du kit (vidéos, groupes, AlternativeTo, Show HN).
 
 ## Fait récemment
+
+- 2026-12-22 : bouton pourboire en ligne, lien Stripe « montant libre » (1 € à 500 €, 5 € proposé) du compte Tony's Tech.
 
 - 2026-12-22 : test du calculateur en production (Paris CDG → La Réunion, Air France, 4 h de retard, problème technique, 2 passagers) : 800 € (2 × 400 €), lettre générée avec Sturgeon, Nelson et Wallentin-Hermann.
 - 2026-12-22 : Instagram https://www.instagram.com/reclametonvol/ (bio du kit, photo `avatar-rond.png`) et TikTok https://www.tiktok.com/@reclametonvol créés par Tony avec `reclametonvol@gmail.com`.
