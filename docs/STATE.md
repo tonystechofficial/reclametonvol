@@ -1,18 +1,20 @@
 # État du projet
 
-Mis à jour le 2026-12-22.
+Mis à jour le 2026-12-25.
 
 ## À faire (prochaine action d'abord)
 
 1. **Instagram, carrousel A** : à publier par Tony depuis l'appli (`marketing/out/carrousel-a-1.png` … `-7.png`, légende « Carrousel A » du kit, approuvée le 2026-12-22). Le site web d'Instagram, dans le navigateur intégré, n'ouvre que le parcours mobile à une seule image.
-1b. **TikTok, vidéo A** : publiée le 2026-12-22 depuis TikTok Studio, « contenu en cours d'examen » et visibilité « Moi uniquement » pendant l'examen. Vérifier qu'elle passe en public ; sinon régler « Tout le monde » dans TikTok Studio.
-2. **TikTok, profil** : `@reclametonvol` existe, mais la bio et la photo envoyées depuis le web n'ont pas été prises (réponse 200, rien d'affiché, compte créé le jour même). Les remettre depuis l'appli TikTok, ou réessayer dans quelques jours. Le nom affiché (« reclametonvol ») ne peut changer qu'à partir du 2026-12-29 : le passer à « Réclame ton vol ».
+1b. **Reconnecter les réseaux** : le 2026-12-25, le navigateur intégré était déconnecté de Facebook, TikTok et Instagram, donc rien n'a été publié. Tony s'y reconnecte (Facebook avec son profil, TikTok et Instagram avec `@reclametonvol`) ; la file d'attente de `marketing/PUBLICATIONS.md` reprend ensuite au carrousel B sur Facebook.
+2. **TikTok, nom affiché** : « reclametonvol » ne peut changer qu'à partir du 2026-12-29 ; le passer à « Réclame ton vol ».
 3. **Instagram, lien de bio** : le site web du profil ne se modifie que dans l'appli mobile. Tony y ajoute `https://reclametonvol.pages.dev`.
 5. **Facebook** : la page appartient au profil personnel de Tony. Tony se connecte à Facebook dans le navigateur intégré ; Claude ouvre le réglage du nom d'utilisateur de la page, saisit `reclametonvol` et s'arrête à la demande de mot de passe.
 6. Search Console : vérifier dans quelques jours que le sitemap passe de « Impossible de récupérer » à « Opération effectuée » (le fichier répond 200 en `application/xml`). Sinon, le renvoyer.
 7. Suivre le plan des deux premières semaines du kit (vidéos, groupes, AlternativeTo, Show HN).
 
 ## Fait récemment
+
+- 2026-12-25 : vérifié sans connexion, la vidéo A est publique sur TikTok (0 vue), et la bio et la photo du profil s'affichent.
 
 - 2026-12-22 : bouton pourboire en ligne, lien Stripe « montant libre » (1 € à 500 €, 5 € proposé) du compte Tony's Tech.
 

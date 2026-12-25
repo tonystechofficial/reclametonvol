@@ -6,7 +6,7 @@ Journal des publications sur les réseaux, tenu par la tâche planifiée « Réc
 |---|---|---|---|
 | 2026-12-11 | LinkedIn (page) | Carrousel A (PDF) | publié |
 | 2026-12-11 | Facebook (page) | Carrousel A | publié |
-| 2026-12-22 | TikTok | Vidéo A, légende « Reels et TikTok » du kit | publiée, en cours d'examen |
+| 2026-12-22 | TikTok | Vidéo A, légende « Reels et TikTok » du kit | publiée, publique (vérifié le 2026-12-25) |
 | 2026-12-22 | Instagram | Carrousel A | approuvé, à publier par Tony depuis l'appli |
 
 ## File d'attente (ordre proposé)
